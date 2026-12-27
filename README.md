@@ -1,6 +1,6 @@
 # Vert & Léger 🌿
 
-Application web statique de **48 recettes végétariennes équilibrées pour la perte de poids**, prête à être hébergée gratuitement sur **GitHub Pages**.
+Application web statique de **200 recettes végétariennes équilibrées pour la perte de poids**, prête à être hébergée gratuitement sur **GitHub Pages**.
 
 ## Fonctionnalités
 

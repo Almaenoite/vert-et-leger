@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Vert &amp; Léger — Recettes végétariennes équilibrées &amp; liste de courses</title>
-  <meta name="description" content="Découvrez 48 recettes végétariennes équilibrées pour la perte de poids : swipez pour créer vos préférences, consultez vos fiches recettes par catégorie et générez automatiquement votre liste de courses.">
+  <meta name="description" content="Découvrez 200 recettes végétariennes équilibrées pour la perte de poids : swipez pour créer vos préférences, consultez vos fiches recettes par catégorie et générez automatiquement votre liste de courses.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@
         <button class="nav-tab is-active" data-tab="discover" type="button">
           <span class="nav-icon" aria-hidden="true">✦</span>
           <span>Découvrir</span>
-          <span class="nav-pill" id="badge-remaining">48</span>
+          <span class="nav-pill" id="badge-remaining">200</span>
         </button>
         <button class="nav-tab" data-tab="recipes" type="button">
           <span class="nav-icon" aria-hidden="true">♥</span>
@@ -76,7 +76,10 @@
 
         <div class="swipe-stage">
           <div class="swipe-progress">
-            <span id="swipe-counter-label">48 recettes à découvrir</span>
+            <div class="swipe-progress-row">
+              <span id="swipe-counter-label">200 recettes à découvrir</span>
+              <button class="shuffle-pill-btn" id="btn-shuffle-deck" type="button" title="Mélanger l’ordre des recettes">🎲 Mélanger</button>
+            </div>
             <div class="progress-track">
               <div class="progress-fill" id="swipe-progress-fill" style="width: 0%"></div>
             </div>
@@ -117,7 +120,7 @@
           </div>
           <div class="segmented-control" role="tablist" aria-label="Source des recettes">
             <button class="seg-btn is-active" data-scope="liked" type="button">Validées (<span id="scope-liked-count">0</span>)</button>
-            <button class="seg-btn" data-scope="all" type="button">Catalogue complet (48)</button>
+            <button class="seg-btn" data-scope="all" type="button">Catalogue complet (<span id="scope-all-count">200</span>)</button>
           </div>
         </div>
 
@@ -187,7 +190,7 @@
                 <h3>Ajouter des recettes aux courses</h3>
                 <div class="picker-tabs">
                   <button class="mini-tab is-active" data-picker-scope="liked" type="button">Mes validées</button>
-                  <button class="mini-tab" data-picker-scope="all" type="button">Toutes (48)</button>
+                  <button class="mini-tab" data-picker-scope="all" type="button">Toutes (<span id="picker-all-count">200</span>)</button>
                 </div>
               </div>
               <input type="search" id="picker-search" class="picker-search" placeholder="Filtrer une recette à ajouter...">
@@ -313,6 +316,10 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <script defer src="./js/recipes.js"></script>
+  <script defer src="./js/recipes-pack-1.js"></script>
+  <script defer src="./js/recipes-pack-2.js"></script>
+  <script defer src="./js/recipes-pack-3.js"></script>
+  <script defer src="./js/recipes-pack-4.js"></script>
   <script defer src="./js/storage.js"></script>
   <script defer src="./js/app.js"></script>
 </body>

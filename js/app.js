@@ -24,7 +24,8 @@ const ui = {
   pickerScope: 'liked',
   pickerSearch: '',
   modalRecipeId: null,
-  modalServings: 1
+  modalServings: 1,
+  shuffleSeed: 0
 };
 
 // ==================== HELPERS ====================
@@ -123,8 +124,17 @@ function getSwipeQueue(categoryFilter = ui.swipeCategory) {
     return true;
   });
 
-  // Sort by preference match when user has already swiped, while preserving variety
-  if (state.likedIds.length >= 2) {
+  // Sort by preference match when user has already swiped, or shuffle if requested
+  if (ui.shuffleSeed > 0) {
+    const hash = (str) => {
+      let h = ui.shuffleSeed * 2654435761;
+      for (let i = 0; i < str.length; i++) {
+        h = Math.imul(h ^ str.charCodeAt(i), 16777619);
+      }
+      return (h >>> 0) / 4294967295;
+    };
+    remaining.sort((a, b) => hash(a.id) - hash(b.id));
+  } else if (state.likedIds.length >= 2) {
     remaining.sort((a, b) => {
       const score = (r) =>
         (categoryWeights[r.category] || 0) +
@@ -144,6 +154,10 @@ function updateBadges() {
   document.getElementById('badge-liked').textContent = likedCount;
   document.getElementById('badge-shopping').textContent = planCount;
   document.getElementById('scope-liked-count').textContent = likedCount;
+  const scopeAllEl = document.getElementById('scope-all-count');
+  if (scopeAllEl) scopeAllEl.textContent = RECIPES.length;
+  const pickerAllEl = document.getElementById('picker-all-count');
+  if (pickerAllEl) pickerAllEl.textContent = RECIPES.length;
 
   const mobLiked = document.getElementById('mobile-badge-liked');
   const mobShop = document.getElementById('mobile-badge-shopping');
@@ -536,7 +550,7 @@ function renderRecipesView() {
         <div class="empty-state-actions">
           <button class="btn btn--primary" id="btn-go-swipe" type="button">✦ Commencer à swiper</button>
           <button class="btn btn--secondary" id="btn-seed-starter" type="button">✨ Valider 6 recettes équilibrées de départ</button>
-          <button class="btn btn--ghost" id="btn-browse-all" type="button">Parcourir les 48 recettes</button>
+          <button class="btn btn--ghost" id="btn-browse-all" type="button">Parcourir les ${RECIPES.length} recettes</button>
         </div>
       </div>
     `;
@@ -580,7 +594,7 @@ function renderRecipesView() {
     container.innerHTML = `
       <div class="empty-state-box">
         <h3>Aucune recette ne correspond</h3>
-        <p>Essayez d’effacer un filtre ou de basculer sur le catalogue complet de 48 plats.</p>
+        <p>Essayez d’effacer un filtre ou de basculer sur le catalogue complet de ${RECIPES.length} plats.</p>
         <div class="empty-state-actions">
           <button class="btn btn--secondary" id="btn-clear-rec-filters" type="button">Réinitialiser les filtres</button>
         </div>
@@ -1034,7 +1048,7 @@ function renderShoppingPicker() {
   if (ui.pickerScope === 'liked' && pool.length === 0) {
     listEl.innerHTML = `
       <p class="panel-meta" style="padding: 8px 4px;">
-        Aucune recette validée pour le moment. Basculez sur <strong>Toutes (48)</strong> ou swipez dans Découvrir !
+        Aucune recette validée pour le moment. Basculez sur <strong>Toutes (${RECIPES.length})</strong> ou swipez dans Découvrir !
       </p>
     `;
     return;
@@ -1203,6 +1217,11 @@ function wireEvents() {
   document.getElementById('btn-like').addEventListener('click', () => commitSwipe('like'));
   document.getElementById('btn-nope').addEventListener('click', () => commitSwipe('dislike'));
   document.getElementById('btn-undo').addEventListener('click', undoLastSwipe);
+  document.getElementById('btn-shuffle-deck')?.addEventListener('click', () => {
+    ui.shuffleSeed = Date.now() % 100000;
+    renderDiscover();
+    showToast('🎲 Ordre des recettes mélangé !');
+  });
   document.getElementById('btn-peek').addEventListener('click', () => {
     const topCard = document.querySelector('#card-deck .swipe-card.is-top');
     if (topCard) openRecipeModal(topCard.dataset.recipeId);
